@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 660px 1fr; }
+  .cartao-texto { padding: 50px 0 40px 62px; display: flex; flex-direction: column; justify-content: center; gap: 14px; position: relative; z-index: 2; }
+  .cartao-texto .sobretitulo { margin: 0; text-align: left; font-size: 17px; }
+  .cartao-texto h1 { font-size: 40px; text-align: left; margin: 0; max-width: none; line-height: 1.1; }
+  .cartao-texto .lema { margin: 4px 0 0; text-align: left; font-size: 23px; color: var(--nanquim); max-width: 570px; }
+  .cartao-texto .lema::before, .cartao-texto .lema::after { display: none; }
+  .cartao-texto .lema em { color: var(--ouro-escuro); }
+  .cartao-autores { margin: 8px 0 0; font-size: 19px; color: var(--sepia); }
+  .cartao-marca { display: flex; align-items: center; gap: 10px; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; font-size: 20px; }
+  .cartao-marca img { border-radius: 7px; }
+  .cartao-marca small { font-variant: normal; letter-spacing: 0; color: var(--sepia); font-size: 16px; margin-left: 6px; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -6px; pointer-events: none; z-index: 3; }
+  .palco-og { position: relative; }
+  #quadro { position: absolute; left: 4px; top: 30px; width: 520px; height: 580px; }
+  #quadro text { font-family: var(--serif); }
+</style>
+</head>
+<body>
+<div class="moldura"></div>
+<div class="cartao-texto">
+  <p class="sobretitulo">ENIAC 2026, main track</p>
+  <h1>CulturaQuant: Quantization and Brazilian Cultural Knowledge in Small Language Models</h1>
+  <p class="lema">The bit width safe for rare facts is also safe for <em>rare Brazilian facts</em>.</p>
+  <p class="cartao-autores">Cristhian Kapelinski, Dionatan Schmidt, Aline Lunkes, Diego Kreutz</p>
+  <div class="cartao-marca"><img src="assets/logos/marca.svg" width="34" height="34" alt=""><span>CulturaQuant</span><small>culturaquant.github.io</small></div>
+</div>
+<div class="palco-og"><svg id="quadro" viewBox="0 0 520 580" role="presentation"></svg></div>
+<script src="js/mapa-br.js"></script>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', M = window.MAPA_BR, svg = document.getElementById('quadro');
+  function el(tag, attrs, pai) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); (pai || svg).appendChild(e); return e; }
+  var ORDEM = ['N', 'NE', 'CO', 'SE', 'S'], TOM = { N: 0.07, NE: 0.15, CO: 0.1, SE: 0.2, S: 0.07 };
+  var s = 0.47, mx = 40, my = 6;
+  var defs = el('defs', {});
+  var gv = el('linearGradient', { id: 'vid', x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+  el('stop', { offset: '0', 'stop-color': '#fbfdf6' }, gv); el('stop', { offset: '0.55', 'stop-color': '#e6efde' }, gv); el('stop', { offset: '1', 'stop-color': '#cfdcc7' }, gv);
+  var gb = el('radialGradient', { id: 'bol', cx: 0.38, cy: 0.3, r: 0.8 }, defs);
+  el('stop', { offset: '0', 'stop-color': '#ffffff' }, gb); el('stop', { offset: '0.45', 'stop-color': '#bfe0cf' }, gb); el('stop', { offset: '1', 'stop-color': '#5aa683' }, gb);
+  var g = el('g', { transform: 'translate(' + mx + ' ' + my + ') scale(' + s + ')' });
+  ORDEM.forEach(function (k) { el('path', { d: M.regioes[k].d, fill: 'rgba(220,154,4,' + TOM[k] + ')', stroke: 'rgba(14,47,38,0.62)', 'stroke-width': 1.3, 'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke' }, g); });
+  var gu = el('g', { fill: 'none', stroke: 'rgba(14,47,38,0.16)', 'stroke-width': 0.7 }, g);
+  for (var c in M.ufs) el('path', { d: M.ufs[c].d, 'vector-effect': 'non-scaling-stroke' }, gu);
+  ORDEM.forEach(function (k) { M.pontos[k].forEach(function (p) { el('circle', { cx: (mx + p[0] * s).toFixed(1), cy: (my + p[1] * s).toFixed(1), r: 2.1, fill: '#dc9a04' }); }); });
+  // the level, with the bubble at +0.2 inside the green band
+  var N = { x: 60, w: 400, y: 510, h: 30 }, esc = N.w / 10, X = function (v) { return N.x + N.w / 2 + v * esc; };
+  el('rect', { x: X(-1.8), y: N.y - 9, width: 3.6 * esc, height: N.h + 18, rx: 4, fill: 'rgba(44,122,88,0.17)', stroke: '#2c7a58', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' });
+  el('rect', { x: N.x, y: N.y, width: N.w, height: N.h, rx: N.h / 2, fill: 'url(#vid)', stroke: 'rgba(14,47,38,0.6)', 'stroke-width': 1.3 });
+  el('line', { x1: X(0), y1: N.y + 3, x2: X(0), y2: N.y + N.h - 3, stroke: 'rgba(14,47,38,0.55)', 'stroke-width': 1.2, 'stroke-dasharray': '2 3' });
+  el('ellipse', { cx: X(0.2), cy: N.y + N.h / 2, rx: 24, ry: 11, fill: 'url(#bol)', stroke: '#0e2f26', 'stroke-width': 1.5 });
+  var t = el('text', { x: X(0), y: N.y + N.h + 30, 'text-anchor': 'middle', 'font-size': 20, fill: '#0e2f26' });
+  t.innerHTML = '<tspan font-weight="700">+0.2 pp</tspan><tspan fill="#476157" font-style="italic">  pooled, 8-bit</tspan>';
+})();
+</script>
+</body>
+</html>

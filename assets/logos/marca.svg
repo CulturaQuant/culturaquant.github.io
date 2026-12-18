@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="CulturaQuant">
+  <title>CulturaQuant</title>
+  <rect width="32" height="32" rx="6" fill="#0e2f26"/>
+  <g shape-rendering="crispEdges">
+    <path fill="#dc9a04" d="M10 4h2v2h-2zM6 6h12v2H6zM6 8h18v2H6zM4 10h24v2H4zM6 12h22v2H6zM10 14h16v2H10zM12 16h12v2H12zM14 18h10v2H14zM14 20h10v2H14zM16 22h4v2h-4zM14 24h6v2h-6zM16 26h2v2h-2z"/>
+    <path fill="#dc9a04" fill-opacity=".5" d="M12 4h2v2h-2zM16 4h2v2h-2zM18 6h2v2h-2zM24 8h2v2h-2zM4 12h2v2H4zM24 16h2v2h-2zM24 18h2v2h-2z"/>
+    <path fill="#f7f9f1" d="M14 8h2v2h-2z"/>
+  </g>
+</svg>

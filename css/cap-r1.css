@@ -1,0 +1,52 @@
+/* Result 1: a forest plot of the 8-bit differential erosion, bubbles and whiskers on a pp scale from -3 to +3. */
+.cc-r1 .cc-vista { padding: clamp(14px, 2vw, 26px) clamp(12px, 2vw, 28px) clamp(12px, 1.6vw, 20px); font-size: clamp(0.84rem, 0.3vw + 0.76rem, 1.05rem); }
+.r1-cab { font-variant: small-caps; letter-spacing: 0.08em; color: var(--sepia); margin: 0 0 0.7em; font-size: 0.98em; }
+.r1-grade { display: block; }
+.r1-grupo { font-variant: small-caps; letter-spacing: 0.1em; font-size: 0.86em; color: var(--sepia); margin: 0.9em 0 0.15em; padding-bottom: 0.2em; border-bottom: 1px dashed var(--regua); }
+.r1-grupo:first-child { margin-top: 0; }
+
+.r1-linha { display: grid; grid-template-columns: 9.4em minmax(0, 1fr) 9.6em; align-items: stretch; min-height: 2.5em; }
+.r1-nome { display: flex; align-items: center; padding-right: 0.6em; line-height: 1.1; }
+.r1-pista {
+  position: relative; border-right: 1px solid rgba(var(--tinta-rgb), 0.12);
+  background-image: linear-gradient(to right, rgba(var(--tinta-rgb), 0.12) 1px, transparent 1px); background-size: calc(100% / 6) 100%;
+}
+.r1-pista::before { content: ""; position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: rgba(var(--tinta-rgb), 0.7); z-index: 1; }
+.r1-val { display: flex; align-items: center; justify-content: flex-end; gap: 0.4em; padding-left: 0.5em; white-space: nowrap; font-size: 0.94em; }
+.r1-val b { font-weight: 650; }
+.r1-val span { color: var(--sepia); }
+
+.r1-int { position: absolute; top: 50%; height: 3px; margin-top: -1.5px; background: var(--nanquim); border-radius: 2px; z-index: 2; }
+.r1-cap { position: absolute; top: 50%; width: 2px; height: 14px; margin: -7px 0 0 -1px; background: var(--nanquim); z-index: 2; }
+.r1-bolha {
+  position: absolute; top: 50%; width: 26px; height: 15px; margin: -7.5px 0 0 -13px; border-radius: 50%; z-index: 3;
+  border: 1.4px solid var(--nanquim); background: radial-gradient(ellipse at 38% 28%, #ffffff 0%, #bfe0cf 45%, #5aa683 100%);
+}
+.r1-bolha-g { width: 34px; height: 19px; margin: -9.5px 0 0 -17px; }
+.r1-pool { min-height: 4.4em; }
+.r1-faixa { position: absolute; top: 0; bottom: 0; background: rgba(var(--mata-rgb), 0.17); border-left: 1.5px dashed var(--mata); border-right: 1.5px dashed var(--mata); z-index: 0; }
+.r1-faixa-rot { position: absolute; top: 0.3em; left: 50%; transform: translateX(-50%); font-size: 0.78em; line-height: 1.12; color: var(--mata-escuro); width: max-content; max-width: 58%; text-align: center; z-index: 4; padding: 0.05em 0.5em; border-radius: 3px; background: color-mix(in srgb, var(--papel) 92%, #dcebdf); }
+.r1-pool .r1-pista { align-self: stretch; }
+.r1-pool .r1-bolha, .r1-pool .r1-int, .r1-pool .r1-cap { top: 62%; }
+
+.r1-eixo-linha { min-height: 0; }
+.r1-eixo { position: relative; height: 1.5em; font-size: 0.82em; color: var(--sepia); }
+.r1-eixo span { position: absolute; top: 0.25em; transform: translateX(-50%); }
+.r1-eixo span.z { color: var(--nanquim); font-weight: 650; }
+.r1-eixo .r1-un { left: auto; right: -2.6em; transform: none; font-style: italic; }
+.r1-sentido { min-height: 0; }
+.r1-sent { display: flex; justify-content: space-between; gap: 1em; font-size: 0.8em; font-style: italic; color: var(--sepia); }
+.r1-margem { margin: 0.9em 0 0; text-align: center; font-size: 0.86em; font-style: italic; color: var(--sepia); }
+
+.cc-b-estreito .r1-linha { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "nome val" "pista pista"; min-height: 0; }
+.cc-b-estreito .r1-nome { grid-area: nome; padding: 0.5em 0 0.1em; }
+.cc-b-estreito .r1-val { grid-area: val; padding-top: 0.5em; }
+.cc-b-estreito .r1-pista { grid-area: pista; height: 1.9em; }
+.cc-b-estreito .r1-pool .r1-pista { height: 3.2em; }
+.cc-b-estreito .r1-eixo-linha, .cc-b-estreito .r1-sentido { grid-template-columns: 1fr; grid-template-areas: none; }
+.cc-b-estreito .r1-eixo-linha .r1-pista, .cc-b-estreito .r1-eixo { grid-area: auto; }
+.cc-b-estreito .r1-eixo-linha .r1-nome, .cc-b-estreito .r1-eixo-linha .r1-val, .cc-b-estreito .r1-sentido .r1-nome, .cc-b-estreito .r1-sentido .r1-val { display: none; }
+.cc-b-estreito .r1-eixo .r1-un { display: none; }
+.cc-b-estreito .r1-eixo span:first-child { transform: translateX(-12%); }
+.cc-b-estreito .r1-eixo span:nth-last-child(2) { transform: translateX(-88%); }
+.cc-b-estreito .r1-cap { height: 12px; margin-top: -6px; }
