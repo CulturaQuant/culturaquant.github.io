@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:03.543
+CulturaQuant: cuantización y conocimiento cultural
+
+00:00:03.543 --> 00:00:06.112
+brasileño en modelos de lenguaje pequeños.
+
+00:00:07.590 --> 00:00:10.208
+Cuantizar es guardar el modelo con menos bits,
+
+00:00:10.210 --> 00:00:12.828
+y lo primero que se pierde son los hechos raros.
+
+00:00:13.405 --> 00:00:18.343
+¿Un hecho cultural brasileño raro desaparece por ser brasileño, o solo por ser raro?
+
+00:00:19.588 --> 00:00:25.802
+CulturaQuant tiene 700 preguntas de Wikidata sobre el origen de figuras y eventos culturales brasileños,
+
+00:00:25.802 --> 00:00:28.540
+como la cantante Joelma, nacida en Pará.
+
+00:00:29.117 --> 00:00:32.661
+Cada una tiene un par: un hecho igual de raro de otro país.
+
+00:00:33.890 --> 00:00:37.637
+Fueron 11 modelos, con 16, 8 y 4 bits.
+
+00:00:38.215 --> 00:00:42.660
+Seis responden por encima del azar, y en ellos se mide la erosión diferencial:
+
+00:00:42.722 --> 00:00:47.347
+la caída de exactitud en los hechos brasileños, menos la caída en los controles.
+
+00:00:48.576 --> 00:00:53.549
+Con 8 bits, el diferencial agrupado es de más 0,2 puntos porcentuales,
+
+00:00:53.576 --> 00:00:57.144
+y en ninguno de los seis modelos la diferencia se separa del cero.
+
+00:00:57.721 --> 00:01:02.228
+El experimento descarta diferencias mayores que cerca de 1,8 puntos,
+
+00:01:02.228 --> 00:01:03.608
+en cualquier sentido.
+
+00:01:04.846 --> 00:01:12.536
+Con 4 bits, la penalización aparece solo en la familia Qwen2.5, de 3,1 a 3,5 puntos.
+
+00:01:13.113 --> 00:01:18.953
+Sumando los seis modelos, la diferencia de 0,7 puntos todavía no se separa del cero.
+
+00:01:20.180 --> 00:01:27.365
+La exactitud sube de 21,4% en los hechos más raros a 52,1% en los más populares,
+
+00:01:27.368 --> 00:01:29.613
+pero la erosión no crece con la rareza.
+
+00:01:30.858 --> 00:01:33.839
+En la práctica, el número de bits seguro para hechos
+
+00:01:33.839 --> 00:01:36.974
+raros también es seguro para hechos brasileños raros.
+
+00:01:37.551 --> 00:01:42.104
+Con 4 bits en un Qwen2.5, verifica con tus propios ítems.
+
+00:01:42.683 --> 00:01:44.123
+La sonda es abierta.

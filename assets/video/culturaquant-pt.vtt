@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:03.507
+CulturaQuant: quantização e conhecimento cultural
+
+00:00:03.507 --> 00:00:06.016
+brasileiro em modelos de linguagem pequenos.
+
+00:00:07.494 --> 00:00:12.264
+Quantizar é guardar o modelo com menos bits, e os fatos raros se perdem primeiro.
+
+00:00:12.841 --> 00:00:17.381
+Um fato cultural brasileiro raro some por ser brasileiro, ou só por ser raro?
+
+00:00:18.628 --> 00:00:24.659
+O CulturaQuant tem 700 perguntas do Wikidata sobre a origem de figuras e eventos culturais brasileiros,
+
+00:00:24.698 --> 00:00:27.208
+como a cantora Joelma, nascida no Pará.
+
+00:00:27.785 --> 00:00:31.593
+Cada uma tem um par: um fato igualmente raro de outro país.
+
+00:00:32.834 --> 00:00:36.617
+Foram 11 modelos, com 16, 8 e 4 bits.
+
+00:00:37.195 --> 00:00:41.905
+Seis respondem acima do acaso, e a erosão diferencial se mede nesses seis:
+
+00:00:41.943 --> 00:00:46.099
+a queda de acurácia nos fatos brasileiros, menos a queda nos controles.
+
+00:00:47.328 --> 00:00:52.494
+Com 8 bits, o diferencial agrupado é de mais 0,2 ponto percentual,
+
+00:00:52.581 --> 00:00:55.908
+e em nenhum dos seis modelos a diferença se separa do zero.
+
+00:00:56.485 --> 00:00:58.792
+O experimento descarta diferenças maiores
+
+00:00:58.792 --> 00:01:01.952
+que cerca de 1,8 ponto, para qualquer lado.
+
+00:01:03.190 --> 00:01:10.459
+Com 4 bits, a penalidade aparece só na família Qwen2.5, de 3,1 a 3,5 pontos.
+
+00:01:11.037 --> 00:01:16.491
+Somando os seis modelos, a diferença de 0,7 ponto ainda não se separa do zero.
+
+00:01:17.732 --> 00:01:24.881
+A acurácia sobe de 21,4% nos fatos mais raros para 52,1% nos mais populares,
+
+00:01:24.884 --> 00:01:27.105
+mas a erosão não cresce com a raridade.
+
+00:01:28.338 --> 00:01:31.175
+Na prática, o número de bits seguro para fatos
+
+00:01:31.175 --> 00:01:34.334
+raros também é seguro para fatos brasileiros raros.
+
+00:01:34.911 --> 00:01:39.380
+Com 4 bits em um Qwen2.5, verifique nos seus itens.
+
+00:01:39.959 --> 00:01:41.363
+A sonda é aberta.

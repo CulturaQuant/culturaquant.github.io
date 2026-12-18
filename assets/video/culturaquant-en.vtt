@@ -1,0 +1,70 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:05.445
+CulturaQuant: Quantization and Brazilian Cultural Knowledge in Small Language Models
+
+00:00:06.464 --> 00:00:09.349
+Quantizing means storing a model with fewer bits,
+
+00:00:09.368 --> 00:00:11.407
+and the rare facts are the first to go.
+
+00:00:11.512 --> 00:00:15.145
+Does a rare Brazilian cultural fact disappear because it is Brazilian,
+
+00:00:15.372 --> 00:00:16.836
+or only because it is rare?
+
+00:00:17.598 --> 00:00:20.692
+CulturaQuant has 700 questions drawn from Wikidata,
+
+00:00:21.213 --> 00:00:27.492
+asking about the origin of Brazilian cultural figures and events, like the singer Joelma, born in Pará.
+
+00:00:27.597 --> 00:00:31.315
+Each one has a pair: an equally rare fact from another country.
+
+00:00:32.068 --> 00:00:35.811
+We tested 11 models at 16, 8 and 4 bits.
+
+00:00:35.915 --> 00:00:40.467
+Six answer above chance, and those are the ones we measure, by differential erosion:
+
+00:00:40.523 --> 00:00:44.805
+the accuracy drop on Brazilian facts, minus the drop on the controls.
+
+00:00:45.578 --> 00:00:50.240
+At 8 bits, the pooled differential is plus 0.2 percentage points,
+
+00:00:50.259 --> 00:00:53.499
+and in none of the six models does the difference separate from zero.
+
+00:00:53.604 --> 00:00:58.572
+The experiment rules out gaps larger than about 1.8 points, in either direction.
+
+00:00:59.328 --> 00:01:06.441
+At 4 bits, a penalty appears only in the Qwen2.5 family, from 3.1 to 3.5 points.
+
+00:01:06.545 --> 00:01:08.138
+Adding up the six models,
+
+00:01:08.138 --> 00:01:12.089
+the difference of 0.7 points still does not separate from zero.
+
+00:01:12.838 --> 00:01:19.521
+Accuracy rises from 21.4% on the rarest facts to 52.1% on the most popular,
+
+00:01:19.590 --> 00:01:21.641
+but erosion does not grow with rarity.
+
+00:01:22.412 --> 00:01:24.704
+In practice, the bit width that is safe for rare
+
+00:01:24.704 --> 00:01:27.712
+facts is also safe for rare Brazilian facts.
+
+00:01:27.815 --> 00:01:31.289
+At 4 bits on a Qwen2.5, check your own items.
+
+00:01:31.394 --> 00:01:32.674
+The probe is open.
